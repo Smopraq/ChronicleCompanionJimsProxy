@@ -1,9 +1,9 @@
 -- =============================================================================
 -- Providers/LootProvider.lua
 --
--- Captures loot events and emits them through the relay. It fills gaps when
--- higher-priority context, header, and player providers have nothing
--- to send.
+-- Captures loot events and emits them through the relay. It runs after the
+-- context providers (Reset, Zone, Header) and before PlayerList, so a
+-- drop is not held back by roster and gear traffic.
 --
 -- Only tracks Uncommon (green) quality and above.  Internally queued by
 -- quality: Legendary > Epic > Rare > Uncommon.
@@ -24,7 +24,7 @@ local Relay = Chronicle.Relay
 local Util  = Chronicle.Util
 
 local P = {
-    priority = 5,   -- after Reset, Zone, Header, and PlayerList
+    priority = 4,   -- after Reset, Zone, and Header; before PlayerList
 }
 
 -- ---------------------------------------------------------------------------
