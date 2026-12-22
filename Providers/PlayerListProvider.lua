@@ -8,7 +8,7 @@
 -- Poll() snapshots the data at call time and returns ONE segment for ONE
 -- player -- the most urgent segment for the most urgent player.
 --
--- Priority 4 (after Reset, Zone, and Header).
+-- Priority 5 (after Reset, Zone, Header, and Loot).
 -- =============================================================================
 
 local C       = Chronicle.C
@@ -19,7 +19,7 @@ local Format  = Chronicle.CIFormat
 local Util    = Chronicle.Util
 
 local P = {
-    priority = 4,
+    priority = 5,   -- after Loot (4)
 }
 
 -- ---------------------------------------------------------------------------

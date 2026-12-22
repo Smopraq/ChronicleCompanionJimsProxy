@@ -123,7 +123,7 @@ H:0.8,Kronos V,enUS,1.14.2,42597,4587,1788863647,120
 
 ### P -- Player Data (CI Segments)
 
-Emitted by: `PlayerListProvider` (priority 4)
+Emitted by: `PlayerListProvider` (priority 5)
 Each message is ONE segment for ONE player.
 
 ```
@@ -258,7 +258,7 @@ P0x060000000008DCCC;H1523,14,75000,42
 
 ### L -- Loot / Trade
 
-Emitted by: `LootProvider` (priority 5)
+Emitted by: `LootProvider` (priority 4)
 Event-driven only (no periodic re-emit)
 Filters: Uncommon (quality 2) and above
 Queue sorted by quality: Legendary > Epic > Rare > Uncommon
@@ -339,8 +339,8 @@ M5,12,8,15,3,0,0,0,0,0,0
 | 1 | Reset | ~15 chars | 1 |
 | 2 | Zone | ~80 chars | 1 |
 | 3 | Header | ~80 chars | 1 |
-| 4 | PlayerList (per segment) | 30-700 chars | 1-3 |
-| 5 | Loot | ~30 chars | 1 |
+| 4 | Loot | ~30 chars | 1 |
+| 5 | PlayerList (per segment) | 30-700 chars | 1-3 |
 | 6 | RaidGroup | ~760 chars | 3-4 |
 | 7 | Meta | ~25 chars | 1 |
 

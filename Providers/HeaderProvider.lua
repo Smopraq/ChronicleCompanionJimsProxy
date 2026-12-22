@@ -5,7 +5,7 @@
 -- realm, locale, client build, and a session ID so the server can group
 -- log segments from the same play session.
 --
--- Priority 3 (after Reset and Zone, before PlayerList).
+-- Priority 3 (after Reset and Zone, before Loot and PlayerList).
 -- Dirty on relay activation. After the first emit, retries at 1 minute, then
 -- settles into a 5-minute refresh cadence.
 --

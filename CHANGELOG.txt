@@ -6,6 +6,65 @@
 
 
 ============================================================================
+ VERSION 0.8.3  ::  2026-12-22  ::  LOOT IS SENT BEFORE PLAYER DATA
+============================================================================
+
+    Loot lines were written minutes after the drop. The relay sends one
+    message chunk per failed cast of your own, and Loot came after
+    PlayerList, which keeps identity and gear for the whole raid queued.
+    Loot now goes ahead of PlayerList.
+
+
+FIXES
+-----
+
+  FIX 01 :: Loot priority 5 -> 4, PlayerList priority 4 -> 5
+
+    Reset, Zone and Header still go first. A loot line now waits only
+    for the message already in flight, then lands on the next failed
+    cast. Loot is about 30 characters and event-driven, so PlayerList
+    barely slows down. Wire formats are unchanged.
+
+    Seen in the field :: 12/20 log, Razorgore died 19:35:16; the next
+    ~50 carriers were all P/H/Z/RG frames and the first loot line was
+    20:07:29, with the Meta frame reporting 13 messages pending. Across
+    the 12/13-12/21 logs, 118 of 162 loot lines had 10 or more of your
+    failed casts used by higher-priority data first (median 20).
+
+
+FILES CHANGED
+-------------
+
+  ┌──────────────────────────────────┬────────────────────────────────┐
+  │ FILE                             │ CHANGE                         │
+  ├──────────────────────────────────┼────────────────────────────────┤
+  │ Providers/LootProvider.lua       │ priority 5 -> 4                │
+  │ Providers/PlayerListProvider.lua │ priority 4 -> 5                │
+  │ Providers/HeaderProvider.lua     │ comment only                   │
+  │ SPEC.md                          │ priority table and sections    │
+  │ ChronicleCompanionJimsProxy.toc  │ Version 0.8.2 -> 0.8.3         │
+  │ CHANGELOG.txt                    │ this entry                     │
+  └──────────────────────────────────┴────────────────────────────────┘
+
+
+VERIFICATION
+------------
+
+    Run outside the game: the addon's real Relay.lua and LootProvider.lua
+    under Lua with stubbed WoW APIs, a stand-in PlayerList that always
+    has a gear segment pending, then one CHAT_MSG_LOOT.
+
+  ┌──────────────────────────────────────────────┬──────────┬──────────┐
+  │ CASE                                         │ 0.8.2    │ 0.8.3    │
+  ├──────────────────────────────────────────────┼──────────┼──────────┤
+  │ Loot written while PlayerList has data       │ never    │ cast #2  │
+  └──────────────────────────────────────────────┴──────────┴──────────┘
+
+    Cast #2 because the chunk already armed at the drop lands first.
+    Not yet checked in game.
+
+
+============================================================================
  VERSION 0.8.2  ::  2026-10-04  ::  AUTO LOG KEEPS LOGGING AFTER LEAVING
 ============================================================================
 
